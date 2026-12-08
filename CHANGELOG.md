@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **`prompt-lint` Deterministic Specification Linter (`cli` + `packages/super-prompt-iso`)**:
   - Native Rust `agent-tower lint <FILE|-> [--strict] [--json]` (`cli/src/lint.rs`, zero I/O, BOM/CRLF normalized, `schema_version: 1`) and Python `packages/super-prompt-iso/linter.py` + MCP tool `lint_super_prompt`.
-  - Validates generated execution specifications deterministically in milliseconds with zero LLM calls (question lists, past-prompt references, hardcoded OS paths, API token headers, fact/assumption separation, quality anchor, anti-patterns, verification loop, Markdown structure).
+  - Validates generated execution specifications deterministically in milliseconds with zero LLM calls (question lists, past-prompt references, hardcoded OS paths, secret headers, fact vs. assumption separation, quality anchor, anti-patterns, verification loop, Markdown structure).
 - **Two-Stage Isolated Pipeline (`packages/tower/pipeline.py`, `tower.py pipeline`, `tower_pipeline_status`)**:
   - Strictly enforces Stage 1 isolated specification generation (`super-prompt-iso` with raw request only) -> `prompt-lint` gate -> atomic `ARCHIVE ONLY` save -> Stage 2 read-only `codesym` symbol context injection, with `TOWER_WORKER=1` infinite-recursion guard.
 - **Blind Super-Prompt Evaluation Harness (`packages/super-prompt-iso/eval/`)**:
