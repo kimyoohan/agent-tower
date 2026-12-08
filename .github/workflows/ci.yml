@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  PYTHONUTF8: "1"
+
+jobs:
+  verify:
+    name: Rust & Python Matrix (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Rust formatting check
+        run: cargo fmt --all -- --check
+
+      - name: Rust Clippy (-D warnings)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Rust workspace tests
+        run: cargo test --workspace
+
+      - name: Build release binaries
+        run: cargo build --release --workspace
+
+      - name: Python unit tests (packages/tower)
+        run: python -m unittest discover -s packages/tower/tests -v
+
+      - name: Python unit tests (packages/super-prompt-iso)
+        run: python -m unittest discover -s packages/super-prompt-iso/tests -v
+
+      - name: Bilingual EN/KO documentation parity check
+        run: python scripts/sanitize/check_docs_parity.py
+
+      - name: End-to-end agent-tower doctor check
+        run: ./target/release/agent-tower doctor --json
+
+  macos-experimental:
+    name: macOS Build Smoke (Best-Effort)
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo check --workspace

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "kind": "hidden_holdout",
+  "description": "3 held-out regression tasks kept separate from seed fixtures to detect methodology overfitting.",
+  "tasks": [
+    {
+      "id": "holdout-01",
+      "domain": "coding",
+      "request": "Build an atomic config file updater that backs up the previous file, validates syntax after rename, and recovers cleanly if killed mid-write.",
+      "rubric": ["Backup created before write", "Temp file + fsync + atomic rename", "Crash recovery test included"]
+    },
+    {
+      "id": "holdout-02",
+      "domain": "research",
+      "request": "Design a pre-release PII and secret audit checklist for open-sourcing an internal developer tool.",
+      "rubric": ["Covers git history reset & external denylist", "Includes canary verification test", "Separates automated vs. human approval gates"]
+    },
+    {
+      "id": "holdout-03",
+      "domain": "writing_ui",
+      "request": "Write a concise Korean and English CLI error-message style guide for developer tools.",
+      "rubric": ["Actionable recovery hints", "Consistent exit code semantics", "No vague apology filler"]
+    }
+  ]
+}

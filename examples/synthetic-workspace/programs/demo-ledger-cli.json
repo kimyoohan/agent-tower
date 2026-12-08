@@ -1,0 +1,32 @@
+{
+  "id": "demo-ledger-cli",
+  "name": "Synthetic Ledger CLI & Reporter",
+  "project": "{tower}/sample-service",
+  "group": "Code · CLI · Developer Tools",
+  "cat": "Code-DevTools",
+  "area": "Synthetic Demo",
+  "desc": "Synthetic multi-language sample project demonstrating Agent Tower registration, verification, and codesym indexing.",
+  "tags": ["demo", "ledger", "synthetic", "cli"],
+  "steps": [
+    {
+      "id": "check",
+      "name": "Run Ledger Self-Check",
+      "desc": "Run deterministic synthetic check script",
+      "kind": "python",
+      "cwd": "{tower}/sample-service",
+      "target": "{tower}/sample-service/app.py",
+      "args": ["--self-check"]
+    }
+  ],
+  "panels": [
+    {
+      "id": "src",
+      "type": "dir",
+      "title": "Sample Service Files",
+      "short": "files",
+      "path": "{tower}/sample-service",
+      "summary": true
+    }
+  ],
+  "verify": "check"
+}

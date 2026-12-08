@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-08",
+  "projects": [
+    {
+      "name": "Synthetic Ledger Service",
+      "path": "sample-service",
+      "status": "active",
+      "category": "Code-DevTools",
+      "area": "Synthetic Demo",
+      "purpose": "Minimal Python ledger service used to test Agent Tower discovery and codesym indexing",
+      "status_evidence": "Self-check exits 0",
+      "last_activity": "2026-12-08",
+      "next_actions": ["Run `python app.py --self-check`"]
+    }
+  ],
+  "synthesis": {
+    "headline": "Synthetic workspace ready for offline verification and dashboard generation.",
+    "business_lines": [],
+    "user_action_queue": []
+  },
+  "areas": [],
+  "critic": {}
+}

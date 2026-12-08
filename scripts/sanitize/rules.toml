@@ -1,0 +1,84 @@
+# Declarative PII, Secret, and Path Sanitization Rules for agent-tower
+# Note: Project- or user-specific denylist terms MUST NEVER be stored in this file.
+# Pass an external file outside the repository via AGENT_TOWER_DENYLIST=<path>.
+
+version = 1
+
+[files]
+# Directory names skipped during repository scan
+ignore_dirs = [".git", "target", "__pycache__", ".pytest_cache", "node_modules"]
+
+# Forbidden file names or glob-like suffixes that must never be tracked in the public repository
+forbidden_names = [
+    ".env",
+    "auth.json",
+    "cookies.sqlite",
+    "cookies.json",
+    "id_rsa",
+    "id_ed25519",
+]
+forbidden_prefixes = [".env.", "id_rsa."]
+forbidden_extensions = [
+    ".pem",
+    ".key",
+    ".pfx",
+    ".p12",
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".log",
+    ".exe",
+    ".dll",
+    ".pdb",
+    ".bak",
+]
+image_extensions = [".jpg", ".jpeg", ".tiff", ".tif", ".png", ".webp"]
+
+[allowlist]
+# RFC 2606 / documentation placeholder email domains allowed in docs and tests
+email_domains = ["example.com", "example.org", "example.net"]
+
+[[patterns]]
+id = "windows_drive_path"
+description = "Hardcoded Windows drive-letter path"
+regex = '(?<![A-Za-z0-9_])[A-Za-z]:(?:\\\\|\\|/)[A-Za-z0-9_.\-가-힣]+'
+
+[[patterns]]
+id = "unix_home_path"
+description = "Hardcoded Unix or macOS user home path"
+regex = '(?<![A-Za-z0-9_<])/(?:home|Users)/(?!<)[A-Za-z0-9_.\-]+/'
+
+[[patterns]]
+id = "unc_network_path"
+description = "Windows UNC network share path"
+regex = '''(?:^|[\s"'`])\\\\[A-Za-z0-9_.\-]+\\[A-Za-z0-9_.$\-]+'''
+
+[[patterns]]
+id = "private_key_block"
+description = "PEM private key header"
+regex = '-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----'
+
+[[patterns]]
+id = "api_token_prefix"
+description = "Known API key or personal access token prefix"
+regex = '\b(?:sk-[A-Za-z0-9_\-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_\-]{35}|xox[baprs]-[0-9A-Za-z\-]{16,})\b'
+
+[[patterns]]
+id = "jwt_token"
+description = "JSON Web Token literal"
+regex = '\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\b'
+
+[[patterns]]
+id = "kr_phone_number"
+description = "Korean mobile, landline, or representative phone number"
+regex = '(?<!\d)(?:01[016789]-\d{3,4}-\d{4}|0(?:2|[3-6][1-5])-\d{3,4}-\d{4}|1[568]\d{2}-\d{4})(?!\d)'
+
+[[patterns]]
+id = "kr_resident_id"
+description = "Korean resident registration number format"
+regex = '(?<!\d)\d{6}-[1-4]\d{6}(?!\d)'
+
+[[patterns]]
+id = "kr_business_reg_no"
+description = "Korean 3-2-5 business registration number format"
+regex = '(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)'

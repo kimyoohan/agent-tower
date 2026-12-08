@@ -1,0 +1,45 @@
+# Rust build artifacts (note: Cargo.lock IS tracked for reproducible workspace builds)
+/target/
+**/target/
+**/*.rs.bk
+**/*.pdb
+**/*.exe
+**/*.dll
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets, local environments, and runtime state
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*cookie*
+auth.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.bak*
+*.tmp*
+.secrets/
+
+# Local runtime state & prompt archives
+packages/tower/state/
+packages/tower/dashboard.html
+packages/tower/CATALOG.md
+packages/tower/catalog.json
+packages/tower/tower.config.json
+prompts/
+HANDOFF.md
+!examples/**/HANDOFF.md
+
+# OS metadata
+.DS_Store
+Thumbs.db

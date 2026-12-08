@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "kind": "seed_suite",
+  "description": "12 multi-domain seed tasks (4 coding, 4 research/decision, 4 writing/UI) for blind baseline vs. super-prompt-iso evaluation.",
+  "tasks": [
+    {
+      "id": "code-01",
+      "domain": "coding",
+      "request": "Write a small Rust CLI that deduplicates CSV rows by a user-specified column while streaming large files safely.",
+      "rubric": ["Handles malformed rows & exit codes", "Streams or bounds memory", "Includes runnable unit tests & --dry-run/output safety"]
+    },
+    {
+      "id": "code-02",
+      "domain": "coding",
+      "request": "Design an offline-first SQLite migration runner in Python standard library with checksum verification and rollback guard.",
+      "rubric": ["Atomic transaction per migration", "Checksum mismatch aborts safely", "Zero external dependencies"]
+    },
+    {
+      "id": "code-03",
+      "domain": "coding",
+      "request": "Build a read-only JSON log analyzer CLI that detects latency p95 regressions between two release log files.",
+      "rubric": ["Exact p95 definition & edge cases", "JSON output flag", "Non-zero exit code on regression"]
+    },
+    {
+      "id": "code-04",
+      "domain": "coding",
+      "request": "Create a zero-dependency TypeScript form validator module for international addresses and postal codes.",
+      "rubric": ["Strict TypeScript types", "No hardcoded country bias", "Unit tests covering boundary inputs"]
+    },
+    {
+      "id": "research-01",
+      "domain": "research",
+      "request": "Compare embedded JS engines (Boa, QuickJS, V8/deno_core) for a cross-platform Rust MCP sandbox.",
+      "rubric": ["Separates verified facts from assumptions", "Clear decision matrix with trade-offs", "Actionable recommendation"]
+    },
+    {
+      "id": "research-02",
+      "domain": "research",
+      "request": "Evaluate dual licensing (MIT OR Apache-2.0) vs. GPLv3 for a developer CLI tool targeting enterprise adoption.",
+      "rubric": ["Explains patent grant & copyleft impact", "Notes legal review boundary", "Concrete decision criteria"]
+    },
+    {
+      "id": "research-03",
+      "domain": "research",
+      "request": "Design an incident postmortem template and severity rubric for a small SaaS engineering team.",
+      "rubric": ["Blameless structure", "Clear Sev1-Sev4 definitions", "Action-item ownership & follow-up check"]
+    },
+    {
+      "id": "research-04",
+      "domain": "research",
+      "request": "Outline a benchmark plan to measure cold-start latency and memory footprint of local MCP servers.",
+      "rubric": ["Reproducible methodology", "Warm vs. cold runs separated", "Reports median & p95 instead of anecdotes"]
+    },
+    {
+      "id": "writing-01",
+      "domain": "writing_ui",
+      "request": "Write a crisp technical README and 30-second quickstart for an open-source CLI tool.",
+      "rubric": ["Immediate value proposition", "Copy-paste runnable commands", "Honest limitations without marketing fluff"]
+    },
+    {
+      "id": "writing-02",
+      "domain": "writing_ui",
+      "request": "Draft a breaking-change migration guide for v1.0 to v2.0 of a configuration file schema.",
+      "rubric": ["Before/after config diff", "Rollback instructions", "Automated validation command"]
+    },
+    {
+      "id": "writing-03",
+      "domain": "writing_ui",
+      "request": "Specify an accessible keyboard-first single-page HTML dashboard layout for monitoring background jobs.",
+      "rubric": ["Empty/loading/error states specified", "Responsive breakpoints & contrast", "Tabular numeric alignment"]
+    },
+    {
+      "id": "writing-04",
+      "domain": "writing_ui",
+      "request": "Write a security disclosure policy (SECURITY.md) for a local-first developer automation suite.",
+      "rubric": ["Clear private reporting path", "Explicit in-scope vs. out-of-scope boundaries", "No exaggerated zero-risk claims"]
+    }
+  ]
+}

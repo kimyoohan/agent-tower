@@ -1,0 +1,4 @@
+{"server":"tower","request":{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"tower_find","arguments":{"query":"ledger"}}}}
+{"server":"super-prompt-iso","request":{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"isolation_status","arguments":{}}}}
+{"server":"codesym","request":{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search","arguments":{"query":"sym.refs","limit":3}}}}
+{"server":"codesym","request":{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"execute","arguments":{"code":"const defs = sym.defs('apply_delta'); return { count: defs.length, first: defs[0] };","timeout_ms":5000}}}}

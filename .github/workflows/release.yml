@@ -1,0 +1,54 @@
+name: Release Artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_label:
+        description: "Release version label (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+jobs:
+  build-binaries:
+    name: Build (${{ matrix.target_label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            target_label: windows-x86_64
+            ext: .exe
+          - os: ubuntu-latest
+            target_label: linux-x86_64
+            ext: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binaries
+        run: cargo build --release --workspace
+
+      - name: Package binaries and SHA-256 checksums
+        shell: python
+        run: |
+          import hashlib, os, pathlib, shutil
+          label = "${{ matrix.target_label }}"
+          ext = "${{ matrix.ext }}"
+          ver = "${{ github.event.inputs.tag_label }}"
+          dist = pathlib.Path("dist") / f"agent-tower-{ver}-{label}"
+          dist.mkdir(parents=True, exist_ok=True)
+          for bin_name in (f"agent-tower{ext}", f"codesym{ext}"):
+              shutil.copy2(pathlib.Path("target/release") / bin_name, dist / bin_name)
+          archive = shutil.make_archive(str(dist), "zip", root_dir="dist", base_dir=dist.name)
+          digest = hashlib.sha256(pathlib.Path(archive).read_bytes()).hexdigest()
+          pathlib.Path(archive + ".sha256").write_text(f"{digest}  {os.path.basename(archive)}\n", encoding="utf-8")
+
+      - name: Upload release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-tower-${{ github.event.inputs.tag_label }}-${{ matrix.target_label }}
+          path: |
+            dist/*.zip
+            dist/*.sha256
