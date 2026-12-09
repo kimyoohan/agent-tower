@@ -62,3 +62,19 @@ Python 런타임, `codesym` 바이너리, 세 MCP 서버의 JSON-RPC 2.0 `initia
 ```
 
 모든 하위 명령(`init`, `register`, `doctor`)은 `--json` 플래그를 지원합니다.
+
+## 6. 슈퍼 프롬프트 스킬 설치 (선택)
+
+`super-prompt-iso` MCP 서버가 등록된 상태에서 에이전트가 자동으로 2단계 슈퍼 프롬프트 파이프라인을 실행하도록 하려면 `packages/super-prompt-iso/methodology` 폴더(`SKILL.md` + `references/`)를 스킬 폴더에 복사합니다.
+
+```powershell
+# Windows (PowerShell)
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.claude\skills\super-prompt"
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.agents\skills\super-prompt"
+```
+
+```bash
+# macOS / Linux
+mkdir -p ~/.claude/skills && cp -r packages/super-prompt-iso/methodology ~/.claude/skills/super-prompt
+mkdir -p ~/.agents/skills && cp -r packages/super-prompt-iso/methodology ~/.agents/skills/super-prompt
+```

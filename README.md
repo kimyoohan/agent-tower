@@ -52,7 +52,76 @@ mcp:super-prompt-iso   PASS     v0.1.0 (3 tools)         initialize + tools/list
 mcp:codesym            PASS     v0.1.0 (2 tools)         initialize + tools/list ok
 ```
 
-## Installation
+## 1-Minute Super Prompt Setup (No Rust Required)
+
+If you only want the `super-prompt` skill and context-isolated MCP server (`super-prompt-iso`), you only need **Python `3.10+`** (zero `pip` installs, no Rust build required) and an authenticated `claude` or `codex` CLI.
+
+### 1) Clone and Copy the Skill
+
+Clone the repository and copy the entire `packages/super-prompt-iso/methodology` directory (`SKILL.md` + `references/`) into your agent's skills directory:
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/kimyoohan/agent-tower.git
+cd agent-tower
+
+# For Claude Code
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.claude\skills\super-prompt"
+
+# For Codex / Antigravity (optional, if you use them)
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.agents\skills\super-prompt"
+```
+
+```bash
+# macOS / Linux
+git clone https://github.com/kimyoohan/agent-tower.git
+cd agent-tower
+
+# For Claude Code
+mkdir -p ~/.claude/skills && cp -r packages/super-prompt-iso/methodology ~/.claude/skills/super-prompt
+
+# For Codex / Antigravity (optional, if you use them)
+mkdir -p ~/.agents/skills && cp -r packages/super-prompt-iso/methodology ~/.agents/skills/super-prompt
+```
+
+### 2) Register the `super-prompt-iso` MCP Server
+
+Register the MCP server in your client (replace `<AGENT_TOWER_PATH>` with the absolute path to your cloned repository):
+
+- **Claude Code** (one-liner):
+  ```bash
+  claude mcp add super-prompt-iso -- python "<AGENT_TOWER_PATH>/packages/super-prompt-iso/server.py"
+  ```
+- **Codex** (add to `~/.codex/config.toml`):
+  ```toml
+  [mcp_servers.super-prompt-iso]
+  command = "python"
+  args = ["<AGENT_TOWER_PATH>/packages/super-prompt-iso/server.py"]
+  ```
+- **Antigravity** (add under `mcpServers` in `~/.gemini/antigravity/mcp_config.json`):
+  ```json
+  "super-prompt-iso": {
+    "command": "python",
+    "args": ["<AGENT_TOWER_PATH>/packages/super-prompt-iso/server.py"]
+  }
+  ```
+
+Verify CLI detection and loaded methodology rules:
+
+```bash
+python packages/super-prompt-iso/server.py --status
+```
+
+### 3) Start Using It
+
+Open a new chat and ask normally:
+
+- **Automatic 2-stage execution**: `"Build a landing page for ..."` → generates an expert specification in an isolated context → archives it to `prompts/` → executes the task end-to-end.
+- **Prompt only**: `"Write a super-prompt only for ... (do not execute)"` → outputs the standalone prompt without running the task.
+
+See [`packages/super-prompt-iso/README.md`](./packages/super-prompt-iso/README.md) for full details.
+
+## Installation (Full Monorepo)
 
 Prerequisites: Rust stable toolchain (Edition 2024, `rustc 1.85+`) and Python `3.11+` (standard library only; zero `pip` packages required).
 

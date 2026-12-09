@@ -62,3 +62,19 @@ Verify that Python, `codesym`, and all three MCP stdio servers answer JSON-RPC 2
 ```
 
 Pass `--json` to any subcommand (`init`, `register`, `doctor`) for machine-readable output in CI scripts.
+
+## 6. Install the Super Prompt Skill (Optional)
+
+To let your agent automatically trigger the 2-stage Super Prompt pipeline once `super-prompt-iso` is registered, copy `packages/super-prompt-iso/methodology` (`SKILL.md` + `references/`) into your skills directory:
+
+```powershell
+# Windows (PowerShell)
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.claude\skills\super-prompt"
+Copy-Item -Recurse -Force packages\super-prompt-iso\methodology "$env:USERPROFILE\.agents\skills\super-prompt"
+```
+
+```bash
+# macOS / Linux
+mkdir -p ~/.claude/skills && cp -r packages/super-prompt-iso/methodology ~/.claude/skills/super-prompt
+mkdir -p ~/.agents/skills && cp -r packages/super-prompt-iso/methodology ~/.agents/skills/super-prompt
+```
